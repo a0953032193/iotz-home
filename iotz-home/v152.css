@@ -1,0 +1,56 @@
+/* ===== I.O.T.Z. HOME SMART UI v15.2 · iPad Pro 12.9" home-screen web app ===== */
+/* --- iPad Safari / standalone basics --- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation;overscroll-behavior:none;height:100%;background:#f5f2eb}
+body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;
+ height:100vh;height:100dvh;min-height:0!important;overflow:hidden;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.shell{height:100%!important;min-height:0!important}
+input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img,svg image{-webkit-user-drag:none;-webkit-touch-callout:none}
+button,a,[role=button]{touch-action:manipulation}
+/* dragging on the 30 cm grid: no scroll, bounce, zoom or callout */
+.rail-plan,[data-rail-plan],[data-purchase-plan],.rail-piece,.purchase-piece,.rail-hit{touch-action:none!important;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input[type=range]{touch-action:none}
+html.vg-dragging,html.vg-dragging body{overflow:hidden!important;touch-action:none!important}
+#panel,.vc-log,.vc-chips{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+/* iOS zooms into inputs smaller than 16px */
+.vc-input input,input[type=text],input[type=search],select{font-size:16px!important}
+#vchat{right:calc(30px + env(safe-area-inset-right));bottom:calc(44px + env(safe-area-inset-bottom));top:calc(76px + env(safe-area-inset-top))}
+.manual-rails.is-expanded{touch-action:none}
+
+/* --- 1366 × 1024 landscape (primary) --- */
+@media (orientation:landscape) and (min-width:1300px) and (min-height:900px){
+ body{grid-template-columns:204px minmax(0,1fr)}
+ .shell{grid-template-rows:68px minmax(0,1fr) 36px!important;padding:0 32px}
+ .vn-item{min-height:46px}
+ .v-kpi-value{font-size:34px}
+ .v-kpi{padding:14px 16px 10px}
+ .v-kpis{gap:14px}
+ .vh-grid{gap:14px}
+ #vchat{width:400px;top:calc(86px + env(safe-area-inset-top));bottom:calc(52px + env(safe-area-inset-bottom))}
+ html.vc-on .vai{margin-right:420px}
+ .vg-keys{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,42px)}
+}
+
+/* --- 1024 × 1366 portrait --- */
+@media (orientation:portrait){
+ body{grid-template-columns:176px minmax(0,1fr)}
+ .shell{padding:0 20px;grid-template-rows:64px minmax(0,1fr) 34px!important}
+ .product{font-size:22px}
+ .brand img+img{display:none}
+ /* two-pane pages stack: figure on top, controls below */
+ body:not([data-screen=overview]):not([data-screen=insights]) main{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,44fr) minmax(0,56fr)!important;gap:14px!important}
+ body:not([data-screen=overview]):not([data-screen=insights]) #panel{border-left:0!important;padding-left:0!important;border-top:1px solid var(--line,#d8d2c6);padding-top:12px}
+ body:not([data-screen=overview]):not([data-screen=insights]) .room{min-height:0}
+ body:not([data-screen=overview]):not([data-screen=insights]) #climate{display:none}
+ body:not([data-screen=overview]):not([data-screen=insights]) .room{grid-template-rows:minmax(0,1fr)!important}
+ /* home: appliances + alerts side by side, six systems as one row */
+ .vh-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:auto auto!important}
+ .vh-grid>.v-card:nth-child(2){grid-column:1/-1;order:3}
+ .vh-grid [class]:has(>.v-sys){grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-template-rows:auto!important}
+ .v-kpi-value{font-size:30px}
+ /* AI chat becomes a bottom sheet */
+ #vchat{left:calc(196px + env(safe-area-inset-left));right:calc(20px + env(safe-area-inset-right));top:auto;width:auto;height:46%;bottom:calc(44px + env(safe-area-inset-bottom))}
+ html.vc-on .vai{margin-right:0;padding-bottom:calc(46vh + 20px)}
+ .vg-keys{grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,40px)}
+}

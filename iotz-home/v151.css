@@ -1,0 +1,178 @@
+/* ===== I.O.T.Z. HOME SMART UI v15.1 · Josephine ===== */
+/* --- 30 × 30 cm floor grid --- */
+.vg-area{fill:rgba(255,255,255,.18);stroke:rgba(43,47,44,.35);stroke-width:1.4}
+.vg-lines{fill:none;stroke:rgba(110,80,60,.30);stroke-width:1}
+.vg-obs-edge{fill:none;stroke:rgba(160,50,40,.75);stroke-width:2}
+.vg-obs text{font:600 22px "IOTZ Sans TC",sans-serif;fill:#8e2c24;paint-order:stroke;stroke:#fff8f0;stroke-width:5px}
+.vg-ghost{fill:rgba(64,128,92,.16);stroke:#3f7d5b;stroke-width:3;stroke-dasharray:8 6;transition:x .12s,y .12s,opacity .2s;pointer-events:none}
+.rail-piece,.purchase-piece{transition:transform .18s cubic-bezier(.3,1.4,.5,1)}
+.rail-plan[data-rail-plan] .rail-piece:active,.rail-plan[data-purchase-plan] .purchase-piece:active{transition:none}
+.vg-pad{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin:8px 0 10px}
+.vg-keys{display:grid;grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,34px);gap:4px}
+.vg-keys .vg-n{border:1px solid #cfc8bb;background:#fbf9f4;border-radius:9px;font:600 16px "IOTZ Inter",sans-serif;color:#2b2f2c;cursor:pointer;transition:transform .12s,background .2s}
+.vg-keys .vg-n:active{transform:scale(.9);background:#efe6d8}
+.vg-keys .vg-n:disabled{opacity:.4}
+.vg-keys .vg-n:nth-child(1){grid-column:2;grid-row:1}.vg-keys .vg-n:nth-child(2){grid-column:1;grid-row:2}.vg-keys .vg-n:nth-child(3){grid-column:3;grid-row:2}.vg-keys .vg-n:nth-child(4){grid-column:2;grid-row:3}
+.vg-info{display:flex;flex-direction:column;gap:4px;min-width:0}
+.vg-info b{font:600 15px "IOTZ Inter","IOTZ Sans TC",sans-serif;font-variant-numeric:tabular-nums;color:#2b2f2c}
+.vg-info small{color:#6c675e;font-size:12px;line-height:1.5}
+.vg-reset{align-self:flex-start;margin-top:4px;border:1px solid #c9b9a6;background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;color:#8e2c24;cursor:pointer}
+
+/* --- system tabs without floor plan: illustration gets the room --- */
+.vfx-lightfig .operation-stage{min-height:0}
+.vfx-lchip{display:flex;gap:3px;align-items:flex-end;height:30px;padding:0 4px}
+.vfx-lchip i{display:block;width:7px;border-radius:3px;height:calc(6px + var(--l)*24px);background:var(--c);box-shadow:0 0 calc(var(--l)*10px) var(--c);opacity:calc(.35 + var(--l)*.65)}
+.v-scene .light-thumb{display:none}
+
+/* --- live illustration motion (outdoor-overlay language) --- */
+.operation-frame{position:relative}
+svg.vfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.vfx .bed{fill:none;stroke:var(--c);stroke-width:.5;opacity:.22;stroke-linecap:round}
+.vfx .trace,.vfx .glow{fill:none;stroke:var(--c);stroke-linecap:round;stroke-dasharray:13 120;stroke-dashoffset:14;animation:vfx-run var(--spd,3s) linear infinite var(--d,0s)}
+.vfx .trace{stroke-width:.9}
+.vfx .glow{stroke-width:2.2;opacity:.13}
+.vfx .thin .trace{stroke-width:.65}.vfx .thin .glow{stroke-width:1.6}
+@keyframes vfx-run{0%{stroke-dashoffset:14;opacity:0}6%{opacity:1}72%{opacity:1}88%,100%{stroke-dashoffset:-104;opacity:0}}
+.vfx .pt{filter:none}
+.vfx .flake{fill:#e8f7ff;stroke:#317f9b;stroke-width:.25}
+.vfx-heatgap{fill:#f08a52;opacity:.12;animation:vfx-breathe 2.4s ease-in-out infinite}
+.vfx-louvre{fill:var(--c);opacity:.0;animation:vfx-breathe 2.2s ease-in-out infinite}
+.vfx-led{fill:#e0473a;animation:vfx-blink 1.6s steps(1) infinite}
+.vfx-mercury{fill:var(--c);transform-box:fill-box;transform-origin:50% 100%;animation:vfx-mercury 3s ease-in-out infinite}
+@keyframes vfx-breathe{0%,100%{opacity:.05}50%{opacity:.22}}
+@keyframes vfx-blink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes vfx-mercury{0%,100%{transform:scaleY(.85)}50%{transform:scaleY(1)}}
+/* light */
+.vfx-light .vfx-cone{opacity:calc(.12 + var(--lv)*.55);transition:opacity .25s;animation:vfx-flicker 4s ease-in-out infinite}
+.vfx-light .vfx-pool{opacity:calc(.08 + var(--lv)*.3);transition:opacity .25s, rx .25s}
+.vfx-light .vfx-bulb{opacity:calc(.25 + var(--lv)*.75);transform-box:fill-box;transform-origin:center;animation:vfx-glow 3.2s ease-in-out infinite;transition:r .2s}
+.vfx-motes circle{opacity:0;transform-box:fill-box;animation:vfx-mote 5s ease-in-out infinite calc(var(--i)*-.7s)}
+.vfx-knob{fill:none;stroke:#d68c24;stroke-width:1.1;stroke-linecap:round;stroke-dasharray:var(--lvp) 100;transform:rotate(135deg);transform-box:fill-box;transform-origin:center;transition:stroke-dasharray .3s}
+@keyframes vfx-glow{0%,100%{transform:scale(.94)}50%{transform:scale(1.06)}}
+@keyframes vfx-flicker{0%,100%{filter:none}50%{filter:brightness(1.08)}}
+@keyframes vfx-mote{0%{opacity:0;transform:translate(0,4px)}30%{opacity:calc(.3 + var(--lv)*.7)}100%{opacity:0;transform:translate(2px,-6px)}}
+/* sound */
+.vfx-sound .vfx-cone-s{fill:var(--c);opacity:.0;transform-box:fill-box;transform-origin:center;animation:vfx-woof var(--spd) ease-out infinite}
+.vfx-sound .vfx-arc{fill:none;stroke:var(--c);stroke-width:1;stroke-linecap:round;transform-box:fill-box;transform-origin:0 50%;opacity:0;animation:vfx-arc calc(var(--spd)*1.6) ease-out infinite calc(var(--i)*var(--spd)*-.4)}
+.vfx-note{fill:var(--c);stroke:var(--c);stroke-width:.6;opacity:0;animation:vfx-note 3.6s ease-out infinite calc(var(--i)*-1.2s)}
+.vfx-note path{fill:none}
+.vfx-vu{fill:#c94b3a;transform-box:fill-box;transform-origin:0 50%;animation:vfx-vu var(--spd) ease-in-out infinite}
+@keyframes vfx-woof{0%{opacity:calc(var(--amp)*.32);transform:scale(1)}30%{opacity:calc(var(--amp)*.18);transform:scale(calc(1 + var(--amp)*.12))}100%{opacity:0;transform:scale(1)}}
+@keyframes vfx-arc{0%{opacity:0;transform:translateX(0) scale(.6)}15%{opacity:calc(var(--amp)*.9)}100%{opacity:0;transform:translateX(calc(var(--amp)*22px)) scale(calc(1 + var(--amp)*.9))}}
+@keyframes vfx-note{0%{opacity:0;transform:translate(0,0) rotate(0)}20%{opacity:calc(var(--amp)*.85)}100%{opacity:0;transform:translate(4px,-14px) rotate(14deg)}}
+@keyframes vfx-vu{0%,100%{transform:scaleX(.55)}40%{transform:scaleX(1)}70%{transform:scaleX(.75)}}
+/* water */
+.vfx-ripple{fill:none;stroke:#277f9b;stroke-width:.35;transform-box:fill-box;transform-origin:center;opacity:0;animation:vfx-ripple 2.4s ease-out infinite calc(var(--i)*-.6s)}
+.vfx-bubble{fill:#e9f8ff;stroke:#277f9b;stroke-width:.2;opacity:0;animation:vfx-bub 3s ease-in-out infinite calc(var(--i)*-1s)}
+.vfx-valve{fill:none;stroke:#277f9b;stroke-width:.6;stroke-dasharray:14 11;transform-box:fill-box;transform-origin:center;animation:vfx-spin 2.4s linear infinite}
+.vfx-level{fill:#7fd0ea;opacity:.8;animation:vfx-breathe 2s ease-in-out infinite}
+@keyframes vfx-ripple{0%{opacity:.8;transform:scale(.3)}100%{opacity:0;transform:scale(1.4)}}
+@keyframes vfx-bub{0%{opacity:0;transform:translateY(3px)}30%{opacity:.9}100%{opacity:0;transform:translateY(-6px)}}
+@keyframes vfx-spin{to{transform:rotate(360deg)}}
+/* power */
+.vfx-scan{fill:#fff;opacity:.28;animation:vfx-scan 2.8s ease-in-out infinite}
+.vfx-thresh{fill:none;stroke:#c94b3a;stroke-width:.5;stroke-dasharray:2 1.4;animation:vfx-dash 1.2s linear infinite}
+.vfx-bell path{fill:none;stroke:#c94b3a;stroke-width:.9;stroke-linecap:round;transform-box:fill-box;transform-origin:center;animation:vfx-ring .9s ease-out infinite}
+.vfx-bell path+path{animation-delay:-.45s}
+.vfx-chase{fill:#9cb349;opacity:.2;animation:vfx-chase 1.6s steps(1) infinite calc(var(--i)*.4s)}
+@keyframes vfx-scan{0%{transform:translateX(0)}100%{transform:translateX(44px)}}
+@keyframes vfx-dash{to{stroke-dashoffset:-6.8}}
+@keyframes vfx-ring{0%{opacity:1;transform:scale(.8)}100%{opacity:0;transform:scale(1.4)}}
+@keyframes vfx-chase{0%{opacity:1}25%,100%{opacity:.2}}
+/* change response + tap */
+.vfx-burst{fill:none;stroke:var(--c);stroke-width:.8;opacity:0;transform-box:fill-box;transform-origin:center}
+.vfx.kick .vfx-burst{animation:vfx-burst .9s cubic-bezier(.2,.7,.3,1) 1}
+.vfx.kick{animation:vfx-kick .5s ease-out 1}
+@keyframes vfx-burst{0%{opacity:.9;transform:scale(.2)}100%{opacity:0;transform:scale(2.4)}}
+@keyframes vfx-kick{0%{opacity:.4}100%{opacity:1}}
+.vfx-tap{position:absolute;width:0;height:0;pointer-events:none;z-index:5}
+.vfx-tap::before{content:"";position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;border:2px solid rgba(194,103,56,.7);animation:vfx-tapring .7s ease-out forwards}
+.vfx-tap i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#d68c24;animation:vfx-spark .8s cubic-bezier(.2,.8,.3,1) forwards;--a:0deg}
+@keyframes vfx-tapring{from{transform:scale(.2);opacity:1}to{transform:scale(1.6);opacity:0}}
+@keyframes vfx-spark{from{transform:rotate(var(--a)) translateX(0) scale(1);opacity:1}to{transform:rotate(var(--a)) translateX(38px) scale(.2);opacity:0}}
+/* outdoor overlays: glow twin + speed follows live value */
+.catalog-cycle-overlay .cc-trace{animation-duration:calc(3.9s * var(--cc-k,1))}
+.catalog-cycle-overlay .cc-glow{stroke-width:3.2;opacity:.16}
+/* ripples on buttons */
+.v-rip-host{position:relative;overflow:hidden}
+.v-ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.16;transform:scale(0);pointer-events:none;animation:v-ripple .6s ease-out forwards}
+@keyframes v-ripple{to{transform:scale(1);opacity:0}}
+/* nav & home accents */
+.vn-item .ic{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.vn-item:hover .ic{transform:scale(1.12) rotate(-4deg)}
+.vn-item:active .ic{transform:scale(.86)}
+.vn-item.current .ic{filter:drop-shadow(0 0 6px rgba(255,190,140,.55))}
+.vn-item:active .ic{animation:v-pop .45s cubic-bezier(.3,1.6,.5,1) 1}
+@keyframes v-pop{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.v-kpi,.v-sys{transition:transform .2s cubic-bezier(.3,1.4,.5,1),box-shadow .25s}
+.v-kpi:hover,.v-sys:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(43,47,44,.10)}
+.v-kpi:active,.v-sys:active{transform:scale(.97)}
+@keyframes v-draw{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
+.v-pill::before{animation:v-dotpulse 2.4s ease-in-out infinite}
+@keyframes v-dotpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+@keyframes v-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#panel,#space-image{animation:none}
+
+/* --- 問 AI chat --- */
+html.vc-on .vai{margin-right:396px}
+#vchat{position:fixed;right:30px;top:76px;bottom:44px;width:376px;z-index:30;display:flex;flex-direction:column;background:linear-gradient(180deg,#fffdf9,#f7f2ea);border:1px solid #e1d8ca;border-radius:22px;box-shadow:0 18px 50px rgba(43,35,28,.14),0 2px 6px rgba(43,35,28,.06);overflow:hidden;animation:vc-in .45s cubic-bezier(.2,.8,.3,1)}
+#vchat[hidden]{display:none}
+@keyframes vc-in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.vc-head{display:flex;align-items:center;gap:10px;padding:14px 16px 12px;border-bottom:1px solid #ece4d6;background:rgba(255,255,255,.7)}
+.vc-head h3{margin:0;font:700 17px "IOTZ Sans TC",sans-serif;letter-spacing:.02em}
+.vc-head small{display:flex;align-items:center;gap:6px;color:#6c675e;font-size:12px}
+.vc-live{width:7px;height:7px;border-radius:50%;background:#4f9a6a;box-shadow:0 0 0 0 rgba(79,154,106,.6);animation:vc-live 2s infinite}
+@keyframes vc-live{70%{box-shadow:0 0 0 7px rgba(79,154,106,0)}100%{box-shadow:0 0 0 0 rgba(79,154,106,0)}}
+.vc-avatar svg{width:38px;height:38px;display:block;animation:vc-orb 6s ease-in-out infinite}
+.vc-orb-wave{stroke-dasharray:40;animation:vc-wave 2.4s linear infinite}
+@keyframes vc-orb{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(8deg) scale(1.04)}}
+@keyframes vc-wave{to{stroke-dashoffset:-80}}
+.vc-demo{margin-left:auto;font-size:10.5px;color:#8a8275;border:1px solid #ddd3c4;border-radius:999px;padding:2px 8px;letter-spacing:.06em}
+.vc-clear{border:0;background:none;font-size:17px;color:#8a8275;cursor:pointer;padding:4px 6px;border-radius:8px}
+.vc-log{flex:1;overflow-y:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.vc-msg{display:flex;flex-direction:column;max-width:92%;animation:v-rise .3s ease-out both}
+.vc-me{align-self:flex-end;align-items:flex-end}
+.vc-ai{align-self:flex-start}
+.vc-bubble{white-space:pre-wrap;font-size:14px;line-height:1.65;letter-spacing:.02em;padding:10px 13px;border-radius:16px}
+.vc-me .vc-bubble{background:#2b2f2c;color:#fff;border-bottom-right-radius:5px}
+.vc-ai .vc-bubble{background:#fff;border:1px solid #ebe3d6;color:#2b2f2c;border-bottom-left-radius:5px;box-shadow:0 2px 8px rgba(43,35,28,.04)}
+.vc-typing-caret::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-2px;background:#b8463a;animation:vfx-blink .8s steps(1) infinite}
+.vc-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.vc-act{font-size:13px;padding:7px 12px;border-radius:999px}
+.vc-act.done{background:#4f7d5f!important;border-color:#4f7d5f!important;color:#fff!important}
+.vc-think{background:#fff;border:1px dashed #e0d5c4;border-radius:14px;padding:9px 12px;gap:6px}
+.vc-steps{display:flex;flex-direction:column;gap:4px}
+.vc-step{font-size:12px;color:#a49b8c;display:flex;align-items:center;gap:7px;opacity:.45;transition:opacity .25s,color .25s}
+.vc-step i{width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;border-top-color:transparent;flex:none}
+.vc-step.on{opacity:1;color:#6c675e}.vc-step.on i{animation:vfx-spin .7s linear infinite}
+.vc-step.ok i{animation:none;border:0;background:#4f9a6a;box-shadow:inset 0 0 0 2px #4f9a6a}
+.vc-step.ok{color:#4f7d5f}
+.vc-dots{display:flex;gap:4px;padding:2px 0}
+.vc-dots span{width:6px;height:6px;border-radius:50%;background:#b8463a;opacity:.3;animation:vc-dot 1s ease-in-out infinite}
+.vc-dots span:nth-child(2){animation-delay:.15s}.vc-dots span:nth-child(3){animation-delay:.3s}
+@keyframes vc-dot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+.vc-chips{padding:4px 12px 6px;max-height:42%;overflow-y:auto;border-top:1px solid #f0e9dd}
+.vc-chips:empty{display:none}
+.vc-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.vc-group>span{width:100%;font-size:11px;color:#9a9182;letter-spacing:.08em}
+.vc-follow{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0}
+.vc-chip{border:1px solid #e0d3c1;background:#fff;color:#5a3a2c;border-radius:999px;padding:6px 11px;font-size:13px;cursor:pointer;transition:transform .15s,background .2s,border-color .2s}
+.vc-chip:hover{background:#fbefe6;border-color:#d9b49c}
+.vc-chip:active{transform:scale(.95)}
+.vc-more{color:#8a8275}
+.vc-input{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid #ece4d6;background:#fff}
+.vc-input input{flex:1;border:1px solid #e0d6c7;border-radius:999px;padding:10px 14px;font:14px "IOTZ Sans TC",sans-serif;background:#faf7f1;outline:none}
+.vc-input input:focus{border-color:#b8463a;box-shadow:0 0 0 3px rgba(184,70,58,.12)}
+.vc-send{width:42px;height:42px;border-radius:50%;border:0;background:#a8342b;cursor:pointer;display:grid;place-items:center;transition:transform .15s}
+.vc-send svg{width:18px;height:18px;fill:#fff}
+.vc-send:active{transform:scale(.9)}
+.v-btn.ask{background:#fff7f1;border:1px solid #e6c6b1;color:#8e2c24}
+.v-btn.ask::before{content:"✦ ";color:#d68c24}
+
+/* motion off / reduced motion */
+.motion-paused svg.vfx *,.motion-paused .vc-avatar svg,.motion-paused .vc-orb-wave,.motion-paused .v-pill::before,.motion-paused .vc-live{animation:none!important}
+.motion-paused .vfx-pts,.motion-paused .vfx-motes,.motion-paused .vfx-notes{display:none}
+.motion-paused .v-alert,.motion-paused .v-acard,.motion-paused .vc-msg,.motion-paused #vchat{animation:none}
+@media (prefers-reduced-motion:reduce){html:not(.motion-play) .v-kpi svg polyline,html:not(.motion-play) .v-kpi svg path{animation:none}}
+body[data-screen=lighting] .houseview{background:#f1eee6}
+.v-toggle button{white-space:nowrap}

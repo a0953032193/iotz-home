@@ -1,0 +1,207 @@
+/* Coordinate registration is shared with the catalogue's perspective image. */
+.catalog-cycle-overlay {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.catalog-cycle-overlay .cc-medium-light { --cc-color: #d68c24; }
+.catalog-cycle-overlay .cc-medium-energy { --cc-color: #cf7b24; }
+.catalog-cycle-overlay .cc-medium-water { --cc-color: #277f9b; }
+.catalog-cycle-overlay .cc-medium-cool { --cc-color: #317f9b; }
+.catalog-cycle-overlay .cc-medium-air { --cc-color: #34859c; }
+.catalog-cycle-overlay .cc-medium-warm { --cc-color: #c26738; }
+.catalog-cycle-overlay .cc-medium-organic { --cc-color: #618044; }
+.catalog-cycle-overlay .cc-medium-gas { --cc-color: #9d803a; }
+.catalog-cycle-overlay .cc-medium-turn { --cc-color: #bb7040; }
+.catalog-cycle-overlay .cc-medium-vapour { --cc-color: #e4f9ff; }
+
+.catalog-cycle-overlay .cc-bed {
+  stroke: var(--cc-color);
+  stroke-width: .55;
+  opacity: .24;
+}
+
+.catalog-cycle-overlay .cc-trace {
+  stroke: var(--cc-color);
+  stroke-width: 1.05;
+  stroke-dasharray: 7 116;
+  stroke-dashoffset: 9;
+  animation: cc-forward 3.9s linear infinite var(--cc-delay);
+}
+
+.catalog-cycle-overlay .cc-medium-air .cc-trace,
+.catalog-cycle-overlay .cc-medium-vapour .cc-trace {
+  stroke-dasharray: 6 3 2 115;
+  stroke-width: .94;
+}
+
+.catalog-cycle-overlay .cc-rotor {
+  stroke: #a36643;
+  stroke-width: .55;
+  stroke-dasharray: 15 35;
+  animation: cc-revolve 1.9s linear infinite;
+}
+
+@keyframes cc-forward {
+  0% { stroke-dashoffset: 13; opacity: 0; }
+  4% { opacity: 1; }
+  39% { opacity: 1; }
+  44%, 100% { stroke-dashoffset: -104; opacity: 0; }
+}
+
+@keyframes cc-revolve {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -100; }
+}
+
+.motion-paused .catalog-cycle-overlay *,
+[data-motion="paused"] .catalog-cycle-overlay * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.motion-paused .catalog-cycle-overlay .cc-trace,
+  html.motion-paused .catalog-cycle-overlay .cc-rotor {
+    animation: none;
+    opacity: .84;
+    stroke-dashoffset: -41;
+  }
+}
+
+/* Physical states of the illustrated materials and moving parts. */
+.catalog-cycle-overlay .cc-facet,
+.catalog-cycle-overlay .cc-reflection,
+.catalog-cycle-overlay .cc-indicator,
+.catalog-cycle-overlay .cc-drops {
+  fill: var(--cc-color);
+}
+.catalog-cycle-overlay .cc-facet {
+  opacity: .06;
+  animation: cc-charge-face 3.6s ease-in-out infinite var(--cc-phase);
+}
+.catalog-cycle-overlay .cc-segment {
+  stroke: var(--cc-color);
+  stroke-width: 1.04;
+  opacity: .25;
+  animation: cc-charge-line 3.6s ease-in-out infinite var(--cc-phase);
+}
+.catalog-cycle-overlay .cc-reflection {
+  opacity: .09;
+  animation: cc-lens 3.6s ease-in-out infinite var(--cc-phase);
+}
+.catalog-cycle-overlay .cc-indicator {
+  fill: #9cb349;
+  opacity: .42;
+  animation: cc-indicator 3.6s ease-in-out infinite var(--cc-phase);
+}
+.catalog-cycle-overlay .cc-drops {
+  opacity: .75;
+  animation: cc-fall 3.6s ease-in infinite var(--cc-phase);
+}
+.catalog-cycle-overlay .cc-ripple {
+  stroke: var(--cc-color);
+  stroke-width: .31;
+  opacity: .55;
+  animation: cc-expand 3.6s ease-out infinite var(--cc-phase);
+}
+.catalog-cycle-overlay .cc-bubbles {
+  stroke: #608846;
+  stroke-width: .22;
+  fill: #ecf9cb;
+  opacity: .88;
+  animation: cc-rise 3.6s ease-in-out infinite var(--cc-phase);
+}
+.catalog-cycle-overlay .cc-stream {
+  stroke: var(--cc-color);
+  stroke-width: .51;
+  opacity: .52;
+  animation: cc-drift 3.6s ease-in-out infinite var(--cc-phase);
+}
+.catalog-cycle-overlay .cc-worm {
+  stroke: #a65339;
+  stroke-width: .48;
+  animation: cc-wriggle 3.6s ease-in-out infinite var(--cc-phase);
+}
+.catalog-cycle-overlay .cc-vane {
+  fill: none;
+  stroke: #b18a62;
+  stroke-width: .68;
+  animation: cc-vane-turn 3.2s linear infinite;
+}
+.catalog-cycle-overlay .cc-vane-1 { animation-delay: -1.6s; }
+.catalog-cycle-overlay .cc-axial-fan {
+  fill: #b9d6db;
+  opacity: .81;
+  animation: cc-spin-fan 1.8s linear infinite;
+}
+@keyframes cc-charge-face {
+  0%, 66%, 100% { opacity: .02; }
+  20%, 33% { opacity: .31; }
+}
+@keyframes cc-charge-line {
+  0%, 67%, 100% { opacity: .09; }
+  20%, 35% { opacity: .95; }
+}
+@keyframes cc-lens {
+  0%, 80%, 100% { opacity: .05; transform: scale(.72); }
+  40% { opacity: .32; transform: scale(1); }
+}
+@keyframes cc-indicator {
+  0%, 13%, 100% { opacity: .23; }
+  23%, 70% { opacity: 1; }
+}
+@keyframes cc-fall {
+  0% { transform: translate(0,0) scale(.45); opacity: 0; }
+  10% { transform: translate(0,0) scale(1); opacity: .92; }
+  47% { opacity: .9; }
+  56%, 100% { transform: translate(var(--cc-dx),var(--cc-dy)) scale(.72); opacity: 0; }
+}
+@keyframes cc-expand {
+  0% { transform: scale(.24); opacity: 0; }
+  12% { opacity: .87; }
+  56%, 100% { transform: scale(1); opacity: 0; }
+}
+@keyframes cc-rise {
+  0% { opacity: 0; transform: translate(0,0) scale(.65); }
+  11% { opacity: .85; }
+  42% { transform: translate(.38px,calc(var(--cc-dy) * .65)) scale(.9); }
+  72%, 100% { opacity: 0; transform: translate(0,var(--cc-dy)) scale(1.05); }
+}
+@keyframes cc-drift {
+  0% { transform: scaleX(.39) skewY(-3deg); opacity: 0; }
+  26% { opacity: .71; }
+  62% { opacity: .36; transform: scaleX(.98) skewY(1deg); }
+  82%, 100% { opacity: 0; transform: scaleX(1) skewY(2deg); }
+}
+@keyframes cc-wriggle {
+  0%, 100% { d:path("M-1.8 0 Q-.9 -.9 0 0 T1.8 0"); }
+  45% { d:path("M-1.65 -.15 Q-.6 .8 .2 -.16 T1.65 .1"); }
+}
+@keyframes cc-vane-turn {
+  0% { d:path("M-6.7 -13.5 C-7.7 -6 -4.1 8.2 1.0 15.1"); opacity: 0; }
+  12% { opacity: .59; }
+  38% { d:path("M-2.8 -12.8 C-2.9 -5.8 1.7 8.3 6.2 13.5"); opacity: .8; }
+  68% { d:path("M2.5 -12.7 C4.4 -6.1 8.9 7.0 9.1 12.5"); opacity: .42; }
+  80%, 100% { d:path("M6.9 -13 C9.8 -5.7 10.3 6.4 9.9 10.8"); opacity: 0; }
+}
+@keyframes cc-spin-fan { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) {
+  html.motion-paused .catalog-cycle-overlay .cc-fx * { animation: none !important; }
+  html.motion-paused .catalog-cycle-overlay .cc-vane { opacity: .35; }
+}
+
+/* CYC-01. The printed shafts and wire strands are much finer than a generic flow route. */
+.catalog-cycle-overlay .cc-medium-pv-sun { --cc-color:#fff4aa; }
+.catalog-cycle-overlay .cc-medium-pv-wire { --cc-color:#ffdc7f; }
+.catalog-cycle-overlay .cc-medium-pv-face { --cc-color:#ffdb87; }
+.catalog-cycle-overlay :is(.cc-medium-pv-wire,.cc-medium-pv-sun) .cc-bed { stroke:none; }
+.catalog-cycle-overlay .cc-medium-pv-wire .cc-trace { stroke-width:.22; }
+.catalog-cycle-overlay .cc-medium-pv-sun .cc-trace { stroke-width:.20; }

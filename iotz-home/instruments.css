@@ -1,0 +1,80 @@
+:root {
+  --ui-page:32px;
+  --ui-section:22px;
+  --ui-body:15px;
+  --ui-label:13px;
+  --ui-reading:42px;
+  --ui-secondary:24px;
+  --ui-control:15px;
+}
+
+body[data-screen=outdoor] #detail { display:flex; flex-direction:column; }
+body[data-screen=outdoor] #detail>.sub { margin-block:12px 6px; }
+body[data-screen=outdoor] .cycle-grid { margin-bottom:12px; }
+body[data-screen=outdoor] .cycle-tile { line-height:1.2; padding:6px 9px; }
+body[data-screen=outdoor] .site-fields { margin-top:8px; }
+.site-console {
+  --accent:#467c79; --wash:#edf3ef;
+  flex:1 0 auto; min-width:0; display:flex; flex-direction:column;
+  padding:clamp(12px,1.25vw,22px); gap:10px; background:#fcfaf4;
+  border:1px solid #bdb9ac; border-top:3px solid var(--accent); border-radius:10px;
+  scroll-margin-block:12px; container-type:inline-size;
+}
+.site-console.theme-blue { --accent:#45778c; --wash:#ebf2f3; }
+.site-console.theme-sage { --accent:#657c50; --wash:#f0f2e8; }
+.site-console.theme-clay { --accent:#ad5844; --wash:#f7eee8; }
+.site-console.theme-amber { --accent:#95642f; --wash:#f6f0e3; }
+.site-console.theme-slate { --accent:#536e7c; --wash:#edf0f1; }
+.console-header,.console-related { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+.console-header h3 { font:700 var(--ui-section)/1.12 var(--display); letter-spacing:-.04em; }
+.console-back { color:var(--sub); font-weight:700; padding:0 4px; min-height:36px; }
+
+.ring-row {
+  flex:1 0 auto; min-height:clamp(132px,23vh,280px); display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr)); align-content:center; align-items:start;
+  gap:clamp(3px,1.2cqi,12px); padding:clamp(6px,2cqi,18px);
+  background:var(--wash); border-radius:6px;
+}
+.gauge-button {
+  display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto; align-items:start; justify-items:center;
+  gap:7px; min-width:0; width:100%; padding:3px 0; color:var(--ink); border-radius:7px;
+  touch-action:manipulation;
+}
+.ring-wheel { width:100%; max-width:202px; aspect-ratio:1; position:relative; display:block; container-type:inline-size; }
+.ring-wheel svg { display:block; width:100%; height:100%; overflow:visible; }
+.ring-wheel circle { fill:none; }
+.dial-track { stroke:var(--line);stroke-width:5.2; }
+.dial-ticks { stroke:var(--sub);stroke-width:2;opacity:.51; }
+.dial-arc { stroke:var(--accent);stroke-width:5.2;stroke-linecap:round;animation:ring-sweep .68s cubic-bezier(.22,.65,.32,1) both; }
+.gauge-button[aria-pressed=true] .dial-arc { stroke:var(--red); }
+.gauge-button[aria-pressed=true] .dial-ticks { stroke:var(--red);opacity:.82; }
+@keyframes ring-sweep { from { stroke-opacity:.35; } to { stroke-opacity:1; } }
+.ring-number,.ring-unit { position:absolute; left:50%; white-space:nowrap; pointer-events:none; font-variant-numeric:tabular-nums; }
+.ring-number { top:50%;transform:translate(-50%,-50%);font:700 clamp(16px,23cqi,var(--ui-reading))/1 var(--display);letter-spacing:-.04em; }
+.ring-unit { top:65%;transform:translateX(-50%);font:600 clamp(9px,10cqi,var(--ui-label))/1 var(--body);color:var(--sub); }
+.ring-label { display:block; border:1px solid transparent; border-radius:15px; padding:4px 7px;
+  max-width:100%; font:700 var(--ui-label)/1.22 var(--body); text-align:center; overflow-wrap:anywhere; }
+.gauge-button[aria-pressed=true] .ring-label { color:var(--red);border-color:#cba99b;background:#f6ebe2; }
+.gauge-button:focus-visible { outline-offset:1px; }
+@media(hover:hover){.gauge-button:hover .ring-label { border-color:var(--line); }}
+.dial-detail { min-width:0;border-top:1px solid var(--line);padding-top:10px; }
+.dial-detail-head,.ring-status { display:flex;align-items:baseline;justify-content:space-between;gap:5px 12px;flex-wrap:wrap; }
+.dial-detail-head b { font:700 var(--ui-body)/1.25 var(--body); }
+.dial-detail-head>span,.dial-scale,.ring-status { font:400 var(--ui-label)/1.35 var(--body);color:var(--sub); }
+.dial-detail .console-note { margin:5px 0; }
+.dial-scale { display:block; }
+.ring-status { border-top:1px solid var(--line);padding-top:6px; }
+.ring-status b { color:var(--ink); }
+@container(max-width:310px){.ring-label { padding:3px 2px;font-size:12px; }.ring-row { padding:4px;gap:2px; }}
+
+/* Use one semantic type scale across the application, including legacy component styles. */
+#scene-title, body #panel .section-title { font-size:var(--ui-page); line-height:1.08; }
+body :is(.figure-title h2,.figure-head h2,.dash-heading h2,.dash-series h3,.system-controls h3,.advisory h3,.sub,.address,.console-header h3) { font-size:var(--ui-section); line-height:1.2; }
+body :is(.site-fields b,.site-meter b,.home-meters .meter-card b,.bridge-core b,.console-related b) { font-size:var(--ui-secondary); }
+body :is(.dial-value strong,.figure-value strong,.reading-card strong,.metric strong,.big,.console-reading strong) { font-size:var(--ui-reading); line-height:1.06; }
+body :is(.site-fields small,.site-meter small,.figure-value small,.scene-note,.room-actions small,.site-figure .eyebrow,.system-figure .eyebrow,.reading-card small,.reading-card time,.confirmed time,.home-meters .meter-card small,.home-meters .meter-card em,.indoor-label,.label,.eyebrow,.console-reading small,.dash-heading span,.event time,.quiettext time,.operator-choices small,.chart-label,.site-graphic .mechanism-plate>small,.mechanism-plate>small,.appliance-flow small,.devname small,.metric small,.metric span,.read-strip small,.foot-label,.bridge-core small,.advisory-label,.system-kicker,.figure-value .eyebrow,.system-recent time,.scene-choice small,.climate-btn small,.wx-cell time,.headmeta,footer) { font-size:var(--ui-label); }
+body :is(.quiettext,.paneltext,.system-copy,.equipment-note,.advisory p,.console-note,.console-reading>span,.console-related>span,.rowline,.event,.hint,.device-message,.figure-caption,.portrait p,.roof-advice p,.scene-info p,.wx-table th,.wx-table td,.confirmed,.system-recent>div,.read-strip span,.devname b,.dial-value small,.site-console .console-reading em) { font-size:var(--ui-body); }
+body .shell :is(.channel-tab,.cycle-tile,.console-back,.dash-next,.map-mode,.scene-btn,.primary,.secondary,.btn-link,.pick,.art-tabs button,.scene-choice,.inspect,.enlarge-plan,.scene-tools button,.global-motion .motion-switch,.rowline select) { font-size:var(--ui-control); line-height:1.2; }
+body .rail .rail-link { font-size:var(--ui-label); }
+body :is(.site-fields b,.figure-value strong,.reading-card strong,.meter-card b,.dial-value strong,.console-reading strong) { font-variant-numeric:tabular-nums; }
+

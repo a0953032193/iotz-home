@@ -1,0 +1,54 @@
+.shop-controls,.shop-figure-head,.quantity-control,.shop-orders {display:flex;gap:.5rem}
+.shop-controls {flex-wrap:wrap;align-items:center}
+.shop-controls button,.quantity-control button,.shop-order-row {min-height:44px}
+.shop-figure-head {align-items:start;justify-content:space-between}
+.shop-figure-price {flex:none;text-align:right}
+.shop-figure-price>small,.shop-subtotal small,.shop-line-price,.receipt-id time,.shop-order-row time,.shop-option {display:block;color:var(--sub);font:400 var(--ui-label)/1.36 var(--body)}
+.shop-estimate {display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:.25em;color:var(--ink);font:500 var(--ui-label)/1.32 var(--body);font-variant-numeric:tabular-nums}
+.shop-estimate .shop-amount {font-weight:700}
+.shop-estimate small {color:var(--sub);font-size:inherit}
+.shop-figure-price .shop-amount {font-size:1.16em}
+.product-card .shop-estimate {margin-top:auto}
+.catalog-figure .shop-actions {position:relative}
+.price-basis {position:static;align-self:center;font:500 var(--ui-label)/1.4 var(--body)}
+.price-basis summary {display:list-item;cursor:pointer;padding:.65rem .35rem}
+.price-basis>div {position:absolute;bottom:100%;left:0;z-index:3;width:min(235px,65vw);padding:10px;border:1px solid var(--line);border-radius:7px;background:var(--white);color:var(--ink);box-shadow:0 1px 8px #2820141a}
+.price-basis a {display:block;color:var(--red);margin-top:5px}
+.list-item.shop-line {display:grid;grid-template-columns:minmax(100px,1fr) auto auto;grid-template-areas:"name quantity subtotal" "price quantity subtotal";align-items:center;gap:1px 8px;padding:10px 0}
+.shop-line-name {grid-area:name;min-width:0;font-weight:600;font-size:var(--ui-body)}
+.shop-product-link {display:flex;align-items:center;gap:6px;max-width:100%;min-height:44px;text-align:left;padding:0}
+.shop-product-link img {width:40px;height:40px;object-fit:contain}
+.shop-option {margin-top:2px}
+.shop-line-price {grid-area:price}.shop-line-price>span:first-child {white-space:nowrap}
+.quantity-control,.shop-quantity {grid-area:quantity;align-items:center;font:600 var(--ui-label)/1.2 var(--body)}
+.quantity-control {gap:3px}.quantity-control button {min-width:36px;padding:2px 7px}
+.quantity-control b {min-width:1.2em;text-align:center;font-variant-numeric:tabular-nums}
+.shop-subtotal {grid-area:subtotal;text-align:right}
+.shop-subtotal strong,.shop-total strong,.shop-order-row b {font-variant-numeric:tabular-nums;white-space:nowrap}
+.shop-total,.receipt-id {display:flex;align-items:baseline;justify-content:space-between;gap:.65rem;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:12px;padding:14px 0}
+.shop-total strong {font:650 clamp(22px,2vw,32px)/1.12 var(--body)}
+.shop-offline,.shop-empty {font:400 var(--ui-body)/1.5 var(--body);color:var(--sub);margin:9px 0 15px}
+.shop-orders {flex-direction:column;margin:12px 0}
+.shop-order-row {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:7px;background:var(--white);padding:10px}
+.shop-order-row strong,.receipt-id strong {overflow-wrap:anywhere}
+.shop-order-row time {grid-column:1}
+.shop-order-row b {grid-column:2;grid-row:1 / span 2}
+@media (max-width:1000px) {
+ .shop-line .quantity-control button {min-width:32px}
+ .list-item.shop-line {grid-template-columns:minmax(90px,1fr) auto;grid-template-areas:"name subtotal" "price quantity";row-gap:5px}
+ .shop-subtotal,.shop-quantity,.quantity-control {justify-self:end}
+ .feature-head:has(.shop-controls) {flex-wrap:wrap}
+}
+
+
+.price-basis small {display:block;margin-top:4px;font-size:inherit}
+
+.shop-module-filter,.shop-module-options>div {display:flex;flex-wrap:wrap;gap:3px;align-items:center}
+.shop-module-filter {margin:4px 0 8px}
+.shop-module-filter button,.shop-module-options button {min-height:36px;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:3px 7px;font:500 var(--ui-label)/1.2 var(--body)}
+.shop-module-filter button[aria-pressed=true],.shop-module-options button[aria-pressed=true] {background:var(--dark);color:var(--white)}
+.shop-module-options b {margin-right:5px;font:600 var(--ui-label)/1.3 var(--body)}
+.shop-module-options small {display:inline-block;color:var(--sub);margin:3px 6px 0 0;font:400 var(--ui-label)/1.3 var(--body)}
+.shop-line-name .shop-locate {min-height:36px;padding:3px 7px;font-size:var(--ui-label);margin-top:5px}
+.shop-art-tools {min-height:0}
+.shop-arrange {margin:4px 4px 4px 0}

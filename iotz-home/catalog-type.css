@@ -1,0 +1,80 @@
+/* Traditional Chinese UI typography. Keep the original Latin brand and instrument faces. */
+@font-face {
+  font-family: "IOTZ English Reference";
+  src: local("Roboto Regular"), local("Roboto"), local("Arial"), local("Helvetica Neue");
+  font-weight: 100 900;
+  size-adjust: 90%;
+  unicode-range: U+0041-005A, U+0061-007A, U+00C0-024F;
+}
+
+html:is([data-language="zh"], [data-language="dual"]) {
+  --tc-sans: "Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei UI",
+             "Microsoft JhengHei", system-ui, sans-serif;
+  --body: var(--tc-sans);
+  --ui-page: clamp(25px, 2.25vw, 32px);
+  --ui-section: clamp(19px, 1.63vw, 23px);
+  --ui-body: clamp(14px, 1.12vw, 16px);
+  --ui-label: clamp(12px, .95vw, 14px);
+  --ui-control: clamp(14px, 1.08vw, 16px);
+  font-family: var(--tc-sans);
+  line-break: strict;
+}
+
+html[lang="zh-Hant"] :is(#scene-title, #panel .section-title, .pref-head h2, #opening-title,
+    .figure-title h2, .figure-head h2, .dash-heading h2, .dash-series h3, .system-controls h3,
+    .advisory h3, .sub, .address, .console-header h3) {
+  font-family: var(--tc-sans);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: .005em;
+  text-wrap: pretty;
+}
+
+html[lang="zh-Hant"] #opening-title { line-height: 1.08; }
+html[lang="zh-Hant"] :is(.label, .eyebrow, .metric small, .read-strip small, .card-label,
+    .foot-label, .advisory-label, .system-kicker, .story-label, .indoor-label, .live-caption,
+    .reading-card small, .home-meters .meter-card small) {
+  font-weight: 500;
+  letter-spacing: .035em;
+  line-height: 1.35;
+  text-transform: none;
+}
+
+html[lang="zh-Hant"] :is(.paneltext, .quiettext, .system-copy, .equipment-note, .console-note,
+    .advisory p, .figure-caption, .hint, .device-message, .scene-info p, .roof-advice p,
+    .portrait p, .pref-row) {
+  line-height: 1.52;
+  letter-spacing: .012em;
+  font-weight: 400;
+}
+
+html[lang="zh-Hant"] :is(.channel-tab, .rail-link, .quick-pages button, .primary, .secondary,
+    .btn-link, .pick, .cycle-tile, .console-back, .dash-next, .scene-btn, .scene-choice,
+    .map-mode, .inspect, .art-tabs button, .enlarge-plan, .scene-tools button, .motion-switch,
+    .pref-row select, .ring-label, .devname b, .product-card b, .opening-systems > span) {
+  font-family: var(--tc-sans);
+  font-weight: 500;
+  letter-spacing: .005em;
+  line-height: 1.3;
+}
+
+html[lang="zh-Hant"] :is(.ring-label, .product-card b, .devname b) { font-weight: 600; }
+html[lang="zh-Hant"] .product-card small { font-size: var(--ui-label); line-height: 1.3; }
+html[lang="zh-Hant"] .product-card b { font-size: var(--ui-body); }
+html[lang="zh-Hant"] :is(.quick-pages button, .zone-list .pick, .cat-filters .pick,
+    .settings-launch, .pref-row select, .console-back) { min-height: 44px; }
+html[lang="zh-Hant"] .settings-launch { min-width: 44px; }
+
+html[data-language="dual"] :is(#scene-title, #panel .section-title, .pref-head h2, .sub,
+    .figure-title h2, .figure-head h2, .dash-heading h2, .dash-series h3, .console-header h3,
+    .channel-tab span, .rail-link span, .quick-pages button, .pick, .ring-label, .scene-choice,
+    .devname b, .product-card b, .dial-detail-head b, .pref-row > span, .advisory-label) {
+  font-family: "IOTZ English Reference", var(--tc-sans);
+}
+
+html[data-language="dual"] :is(.channel-tab span, .rail-link span, .ring-label) {
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+
