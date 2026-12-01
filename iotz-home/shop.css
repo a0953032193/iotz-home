@@ -14,7 +14,7 @@
 .price-basis summary {display:list-item;cursor:pointer;padding:.65rem .35rem}
 .price-basis>div {position:absolute;bottom:100%;left:0;z-index:3;width:min(235px,65vw);padding:10px;border:1px solid var(--line);border-radius:7px;background:var(--white);color:var(--ink);box-shadow:0 1px 8px #2820141a}
 .price-basis a {display:block;color:var(--red);margin-top:5px}
-.list-item.shop-line {display:grid;grid-template-columns:minmax(100px,1fr) auto auto;grid-template-areas:"name quantity subtotal" "price quantity subtotal";align-items:center;gap:1px 8px;padding:10px 0}
+.list-item.shop-line {display:grid;grid-template-columns:minmax(100px,1fr) auto;grid-template-areas:"name quantity";align-items:center;gap:1px 8px;padding:10px 0}
 .shop-line-name {grid-area:name;min-width:0;font-weight:600;font-size:var(--ui-body)}
 .shop-product-link {display:flex;align-items:center;gap:6px;max-width:100%;min-height:44px;text-align:left;padding:0}
 .shop-product-link img {width:40px;height:40px;object-fit:contain}
@@ -35,7 +35,7 @@
 .shop-order-row b {grid-column:2;grid-row:1 / span 2}
 @media (max-width:1000px) {
  .shop-line .quantity-control button {min-width:32px}
- .list-item.shop-line {grid-template-columns:minmax(90px,1fr) auto;grid-template-areas:"name subtotal" "price quantity";row-gap:5px}
+ .list-item.shop-line {grid-template-columns:minmax(90px,1fr) auto;grid-template-areas:"name quantity";row-gap:5px}
  .shop-subtotal,.shop-quantity,.quantity-control {justify-self:end}
  .feature-head:has(.shop-controls) {flex-wrap:wrap}
 }

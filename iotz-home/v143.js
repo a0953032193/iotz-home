@@ -1,5 +1,5 @@
 'use strict';
-/* I.O.T.Z. HOME SMART UI v15.2 · Josephine layer
+/* I.O.T.Z. HOME SMART UI v15.3 · Josephine layer
    Tablet-only shell: unified left navigation, status dashboard home, flattened system tabs,
    plan + AI suggestion tab, redesigned AI risk notices, light source plan, animated system icons.
    Loaded after smart.js; overrides render-time view functions only. Data and simulation are unchanged. */
@@ -332,5 +332,5 @@ document.addEventListener('click',e=>{
 // Opening sequence uses the same animated icon set.
 document.querySelectorAll('.opening-systems span').forEach((s,i)=>{const k=Object.keys(vSysNames)[i];const img=s.querySelector('img');if(img&&k)img.outerHTML=sysIcon(k,true,'ic-open');});
 const vSettings=settingsContent;
-settingsContent=()=>vSettings()+'<div class="pref-row" data-literal><span>'+T('版本','Version')+'</span><b>I.O.T.Z. HOME SMART UI v15.2 · Josephine</b></div>';
+settingsContent=()=>vSettings()+'<div class="pref-row" data-literal><span>'+T('版本','Version')+'</span><b>I.O.T.Z. HOME SMART UI v15.3 · Josephine</b></div>';
 render();

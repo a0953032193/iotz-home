@@ -1,7 +1,7 @@
 {
   "name": "IOTZ Home Smart UI",
   "short_name": "IOTZ Home",
-  "description": "I.O.T.Z. HOME SMART UI v15.2 · 住宅智慧控制展示版（離線可用）",
+  "description": "I.O.T.Z. HOME SMART UI v15.3 · 住宅智慧控制展示版（離線可用）",
   "lang": "zh-Hant-TW",
   "id": "./",
   "start_url": "./index.html",

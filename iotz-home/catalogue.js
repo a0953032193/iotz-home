@@ -54,28 +54,19 @@ function imageTabs(item,info){
  return views.map(({name,i})=>'<button aria-pressed="'+(viewIndex===i || (i===0 && info && item.views[viewIndex][1]===item.views[0][1]))+'" data-cat-view="'+i+'">'+(info && /^\d/.test(name)?'Size drawing':shopEscape(name))+'</button>').join('');
 }
 
-function priceTag(item,view,unit=false) {
- const str='<span class="shop-amount" data-literal>'+moneyTwd(priceFor(item,view))+'</span>';
- if(priceFor(item,view)===null)return str;
- return '<span class="shop-estimate"><span>About</span> '+str+(unit?' <small>'+shopEscape(catalogPriceUnit(item))+'</small>':'')+'</span>';
-}
 function productFigure(){
- const p=product(),[label]=p.views[viewIndex],info=activeFurnitureInfo(p);
- const ref=typeof catalogPriceSource==='function'?catalogPriceSource(p):null;
- const modelRef=ref?.model?'<small><span>Reference model</span> <span data-literal>'+shopEscape(ref.model)+'</span></small>':'';
- const merchant=ref?.label?'<span data-literal>'+shopEscape(ref.label)+'</span>':'<span>Price reference</span>';
- const priceRef=ref ? modelRef+(/^https:\/\//.test(ref.url)?'<a href="'+shopEscape(ref.url)+'" rel="noopener">'+merchant+'</a>':merchant) : '';
+ const p=product(),info=activeFurnitureInfo(p);
  const actions=['browse','cart'].includes(shopStage)?'<button class="primary" data-add-item>Add to list</button>':'';
- return '<div class="catalog-figure '+(p.application?'with-application':'')+'"><div class="figure-head shop-figure-head"><div><span class="eyebrow">'+shopEscape(p.id)+(p.model?' · '+shopEscape(p.model):'')+'</span><h2>'+shopEscape(p.en)+'</h2></div><div class="shop-figure-price"><small>Estimated price</small>'+priceTag(p,info?info.nativeLabel:label,true)+'</div></div>'+
+ return '<div class="catalog-figure '+(p.application?'with-application':'')+'"><div class="figure-head shop-figure-head"><div><span class="eyebrow">'+shopEscape(p.id)+(p.model?' · '+shopEscape(p.model):'')+'</span><h2>'+shopEscape(p.en)+'</h2></div></div>'+
   catalogArt(p,viewIndex,'detail')+'<div class="shop-art-tools">'+shopModuleOptions(p,info)+'<div class="art-tabs">'+imageTabs(p,info)+'</div></div>'+
   (p.application?'<div class="equipment-note"><span>Project application</span> · <b>'+shopEscape(p.application)+'</b></div>':'')+
   '<div class="shop-actions">'+actions+(p.url?'<a class="secondary" href="'+shopEscape(p.url)+'" rel="noopener">Official product page</a>':'')+
-  '<details class="price-basis"><summary>Price basis</summary><div><span>'+shopEscape(catalogPriceNote(p,info))+'</span>'+priceRef+'</div></details></div></div>';
+  '</div></div>';
 }
 function catalogCards(){
  const q=catalogQuery.toLowerCase().trim();
  const list=catalogItems.filter(p=>(catalogCategory==='All options'||p.cat===catalogCategory)&&(!moduleFilter||catalogCategory!=='Functional modules'||furnitureFitsFilter(p,moduleFilter))&&[p.zh,p.en,p.id,p.model].join(' ').toLowerCase().includes(q));
- const cards=list.slice(0,catalogLimit).map(p=>{const spec=furnitureModuleInfo(p,moduleFilter||'base');return '<button class="product-card" data-cat-id="'+p.id+'" aria-pressed="'+(p.id===productId)+'">'+catalogArt(p,spec?.viewIndex||0,'card')+'<small>'+p.id+'</small><b>'+shopEscape(p.en)+'</b>'+(p.model?'<small>'+shopEscape(p.model)+'</small>':'')+priceTag(p,spec?spec.nativeLabel:p.views[0][0],true)+'</button>';});
+ const cards=list.slice(0,catalogLimit).map(p=>{const spec=furnitureModuleInfo(p,moduleFilter||'base');return '<button class="product-card" data-cat-id="'+p.id+'" aria-pressed="'+(p.id===productId)+'">'+catalogArt(p,spec?.viewIndex||0,'card')+'<small>'+p.id+'</small><b>'+shopEscape(p.en)+'</b>'+(p.model?'<small>'+shopEscape(p.model)+'</small>':'')+'</button>';});
  return '<div class="catalog-count">'+list.length+' items</div><div class="catalog-grid">'+cards.join('')+'</div>'+(!list.length?'<p>No matching options.</p>':'')+(list.length>catalogLimit?'<button class="secondary" data-cat-more>Show more</button>':'');
 }
 function catalogue(){

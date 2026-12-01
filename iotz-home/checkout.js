@@ -214,12 +214,11 @@ function orderLineMarkup(line,editable,sourceKey='') {
  const locate=shopArrangeButton(sourceKey,line);
  const stepper=editable?'<span class="quantity-control"><button class="secondary" data-cart-key="'+key+'" data-delta="-1" aria-label="Remove one">−</button><b>'+quantity+'</b><button class="secondary" data-cart-key="'+key+'" data-delta="1" aria-label="Add one" '+(quantity>=99?'disabled':'')+'>+</button></span>':'<span class="shop-quantity"><span>Quantity</span> '+quantity+'</span>';
  return '<div class="list-item shop-line"><div class="shop-line-name">'+parts+option+locate+'</div>'+
-  '<small class="shop-line-price"><span>'+moneyTwd(line.unitPrice)+'</span> <span>'+shopEscape(line.unit)+'</span></small>'+
-  stepper+'<span class="shop-subtotal"><small>Subtotal</small><strong>'+moneyTwd(line.subtotal)+'</strong></span></div>';
+  stepper+'</div>';
 }
 const offlineShopNote = () => '<p class="shop-offline">Exhibition checkout saves the order on this device. No payment or shipment is arranged.</p>';
 function orderTotal(total) {
- return '<div class="shop-total"><span>Estimated total</span><strong data-literal>'+moneyTwd(total)+'</strong></div>';
+ return '';
 }
 function cartContent() {
  const lines=shopLines(selection);
@@ -233,7 +232,7 @@ function reviewContent() {
 }
 function orderHistory() {
  if (!shopState.orders.length) return '<p class="shop-empty">No saved orders on this device.</p>';
- return '<div class="shop-orders">'+shopState.orders.map(order=>'<button class="shop-order-row" data-shop-order="'+shopEscape(order.number)+'"><strong data-literal>'+shopEscape(order.number)+'</strong><time data-literal>'+shopEscape(dateOfOrder(order.created))+'</time><b data-literal>'+moneyTwd(order.total)+'</b></button>').join('')+'</div>';
+ return '<div class="shop-orders">'+shopState.orders.map(order=>'<button class="shop-order-row" data-shop-order="'+shopEscape(order.number)+'"><strong data-literal>'+shopEscape(order.number)+'</strong><time data-literal>'+shopEscape(dateOfOrder(order.created))+'</time></button>').join('')+'</div>';
 }
 function orderReceipt() {
  const order=shopState.orders.find(o=>o.number===selectedOrderNumber);

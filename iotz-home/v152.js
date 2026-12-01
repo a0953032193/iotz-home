@@ -1,5 +1,5 @@
 'use strict';
-/* ===== v15.2 · iPad home-screen web app layer ===== */
+/* ===== v15.3 · iPad home-screen web app layer ===== */
 (function(){
  // Keep the page still while a piece is dragged on the 30 cm grid (iOS Safari otherwise scrolls/bounces).
  const dragging=()=>typeof railGrip!=='undefined'&&railGrip;
